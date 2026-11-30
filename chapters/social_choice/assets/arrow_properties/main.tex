@@ -1,0 +1,107 @@
+% The four properties in Arrow's impossibility theorem, one panel each.
+%
+% Voters are filled circles, each with their ranking of three topics drawn as a
+% stack of squares underneath, most preferred at the top. The group's ranking
+% is the larger stack on the right of each panel.
+\documentclass[tikz]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta}
+
+\input{../../../../tex/gtbtikz}
+
+% One square of a ranking, in the colour of its topic.
+\tikzset{
+  topic/.style={draw=gtbink, line width=0.6pt, minimum size=#1cm, inner sep=0pt},
+  voter/.style={circle, fill=gtbmuted, draw=gtbink, line width=0.6pt,
+    minimum size=0.42cm, inner sep=0pt},
+  caption/.style={font=\sffamily\scriptsize, text width=6.2cm, align=center,
+    text=gtbink, execute at begin node={\hyphenpenalty=10000\relax}},
+  letter/.style={font=\sffamily\footnotesize\bfseries, text=gtbink},
+  feeds/.style={-{Latex[length=2mm]}, line width=0.8pt, draw=gtbink},
+}
+
+% \ranking{x}{y}{size}{first,second,third}: a stack of three topics, top first.
+\newcommand{\ranking}[4]{%
+  \foreach \colour [count=\k from 0] in {#4}{%
+    \node[topic=#3, fill=\colour] at (#1, #2 - \k * #3) {};}}
+
+% \voter{x}{y}{first,second,third}: a voter above their ranking.
+\newcommand{\voter}[3]{%
+  \node[voter] at (#1, #2) {};
+  \ranking{#1}{#2 - 0.45}{0.32}{#3}}
+
+% \group{x}{y}{first,second,third}: the group's ranking, larger and labelled.
+\newcommand{\group}[3]{%
+  \node[font=\sffamily\scriptsize, text=gtbink] at (#1, #2 + 0.05) {group};
+  \ranking{#1}{#2 - 0.45}{0.48}{#3}}
+
+\begin{document}
+\begin{tikzpicture}
+
+  % A: unrestricted domain. Any rankings at all, and still a group ranking.
+  \begin{scope}[shift={(0,0)}]
+    \node[letter] at (-0.4, 0.6) {A};
+    \voter{0.4}{0}{gtbblue,gtbterracotta,gtbyellow}
+    \voter{1.2}{0}{gtbyellow,gtbblue,gtbterracotta}
+    \voter{2.0}{0}{gtbterracotta,gtbyellow,gtbblue}
+    \voter{2.8}{0}{gtbyellow,gtbterracotta,gtbblue}
+    \draw[feeds] (3.4, -0.75) -- (4.4, -0.75);
+    \group{5.1}{0}{gtbblue,gtbyellow,gtbterracotta}
+    \node[caption] at (2.9, -2.35) {Unrestricted domain: voters may rank the
+      topics in any order, and the rule must still give a ranking.};
+  \end{scope}
+
+  % B: Pareto efficiency. Everyone puts blue above brown, so the group does.
+  \begin{scope}[shift={(7.6,0)}]
+    \node[letter] at (-0.4, 0.6) {B};
+    \voter{0.4}{0}{gtbblue,gtbterracotta,gtbyellow}
+    \voter{1.2}{0}{gtbyellow,gtbblue,gtbterracotta}
+    \voter{2.0}{0}{gtbblue,gtbyellow,gtbterracotta}
+    \voter{2.8}{0}{gtbblue,gtbterracotta,gtbyellow}
+    \draw[feeds] (3.4, -0.75) -- (4.4, -0.75);
+    \group{5.1}{0}{gtbblue,gtbyellow,gtbterracotta}
+    \node[caption] at (2.9, -2.35) {Pareto efficiency: every voter puts blue
+      above brown, so the group must too.};
+  \end{scope}
+
+  % C: independence of irrelevant alternatives. Between before and after only
+  % yellow moves, so blue against brown in the group must not change either.
+  \begin{scope}[shift={(0,-3.9)}]
+    \node[letter] at (-0.4, 0.6) {C};
+    \node[font=\sffamily\scriptsize, text=gtbmuted] at (1.0, 0.5) {before};
+    \voter{0.3}{0}{gtbblue,gtbterracotta,gtbyellow}
+    \voter{0.9}{0}{gtbterracotta,gtbyellow,gtbblue}
+    \draw[feeds] (1.25, -0.75) -- (1.65, -0.75);
+    \ranking{1.95}{-0.45}{0.32}{gtbblue,gtbterracotta,gtbyellow}
+    \node[font=\sffamily\scriptsize, text=gtbink] at (1.95, 0.05) {group};
+    \node[font=\sffamily\scriptsize, text=gtbmuted] at (4.35, 0.5) {after};
+    \voter{3.65}{0}{gtbyellow,gtbblue,gtbterracotta}
+    \voter{4.25}{0}{gtbterracotta,gtbblue,gtbyellow}
+    \draw[feeds] (4.6, -0.75) -- (5.0, -0.75);
+    \ranking{5.3}{-0.45}{0.32}{gtbyellow,gtbblue,gtbterracotta}
+    \node[font=\sffamily\scriptsize, text=gtbink] at (5.3, 0.05) {group};
+    \node[caption] at (2.9, -2.35) {Independence of irrelevant alternatives: only
+      yellow moves, so the group must still put blue above brown.};
+  \end{scope}
+
+  % D: non-dictatorship. The group must not simply copy one voter.
+  \begin{scope}[shift={(7.6,-3.9)}]
+    \node[letter] at (-0.4, 0.6) {D};
+    \node[circle, draw=gtbcoral, line width=1.4pt, minimum size=0.62cm]
+      at (0.4, 0) {};
+    \voter{0.4}{0}{gtbyellow,gtbterracotta,gtbblue}
+    \voter{1.2}{0}{gtbblue,gtbterracotta,gtbyellow}
+    \voter{2.0}{0}{gtbblue,gtbyellow,gtbterracotta}
+    \voter{2.8}{0}{gtbterracotta,gtbblue,gtbyellow}
+    \draw[feeds, gtbcoral, dashed] (0.4, 0.35) .. controls (2, 1.1) and (4, 1.1)
+      .. (5.1, 0.35);
+    \draw[gtbcoral, line width=1.6pt] (2.55, 0.6) -- (2.95, 1.0)
+      (2.55, 1.0) -- (2.95, 0.6);
+    \draw[feeds] (3.4, -0.75) -- (4.4, -0.75);
+    \group{5.1}{0}{gtbblue,gtbterracotta,gtbyellow}
+    \node[caption] at (2.9, -2.35) {Non-dictatorship: the group's ranking must
+      not simply copy one voter, whatever everyone else says.};
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

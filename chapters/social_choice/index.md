@@ -194,6 +194,24 @@ fairness criteria.
 
 ---
 
+[](#fig:arrow_properties) shows what each of the four properties asks of a
+voting rule, using three topics coloured blue, brown and yellow.
+
+```{figure} assets/arrow_properties/main.png
+:alt: Four panels of voters ranking three coloured topics, and the group ranking.
+:label: fig:arrow_properties
+
+**The four properties in Arrow's theorem.** Each circle is a voter, with their
+ranking underneath, most preferred at the top; the larger stack is the group
+ranking. **A,** Unrestricted domain: the voters may rank the topics in any order
+at all, and the rule must still return a ranking. **B,** Pareto efficiency:
+every voter puts blue above brown, so the group must too. **C,** Independence of
+irrelevant alternatives: between before and after, the voters only move yellow,
+and nobody changes their mind about blue against brown, so the group must still
+put blue above brown. **D,** Non-dictatorship: the group ranking must not simply
+copy one voter's ranking, whatever everyone else says.
+```
+
 In the context of [](#motivating_example:voting_on_exam_topics) this theorem
 implies that there is no perfect way to choose. However there are two approaches
 that can offer a good way to obtain an outcome.
@@ -229,12 +247,13 @@ Condorcet winner when one exists.
 ---
 
 ```{important}
-The Borda and Condorcet methods do not escape Arrow's theorem, both violate
-independence of irrelevant alternatives, but they do represent well-motivated
-responses to it. By giving up IIA, they retain the other desirable properties
-of fairness, including Pareto efficiency and non-dictatorship. In practice,
-they are widely regarded as reasonable voting rules, especially when full
-transitive rankings are available.
+The Borda and Condorcet methods do not escape Arrow's theorem, but each gives up
+a different property. Comparing every pair by majority, as Condorcet's method
+does, keeps Pareto efficiency, independence of irrelevant alternatives and
+non-dictatorship, but gives up unrestricted domain: for some profiles it produces
+a cycle rather than a ranking. Borda's method always produces a ranking and
+keeps Pareto efficiency and non-dictatorship, but gives up independence of
+irrelevant alternatives. Both are widely regarded as reasonable voting rules.
 ```
 
 #### Example: The Borda Method for the Exam Vote
@@ -255,6 +274,32 @@ Thus the Borda score of each option is:
 - C: $11 \cdot 2 + 16 \cdot 1=38$
 
 The Borda winner is thus B.
+
+#### Example: What Condorcet and Borda Give Up in the Exam Vote
+
+Comparing each pair by majority gives the collective preferences found in the
+[](#motivating_example:voting_on_exam_topics): A beats B by 29 votes to 16, B
+beats C by 34 to 11 and C beats A by 27 to 18. Each of these comparisons
+depends only on how the students rank that one pair, so it is independent of
+irrelevant alternatives. It is Pareto efficient, since a pair that every student
+ranks the same way is won unanimously, and no single student decides any
+comparison. However, the three comparisons do not fit together: they form a
+cycle, and a cycle is not a ranking. Majority comparison therefore gives a
+ranking only for those profiles without a cycle, which is the failure of
+unrestricted domain.
+
+Borda's method always gives a ranking: here B scores 50, A scores 47 and C
+scores 38. Now suppose the 16 students in the second group move A above C, so
+that their ranking becomes B, A, C. Every student ranks A against B exactly as
+before. The Borda scores become:
+
+- A: $18 \cdot 2 + 16 \cdot 1 + 11 \cdot 1 = 63$
+- B: $18 \cdot 1 + 16 \cdot 2 = 50$
+- C: $11 \cdot 2 = 22$
+
+The group now ranks A above B, although nobody changed their mind about A
+against B. The group's ranking of A and B depended on where C sat, which is the
+failure of independence of irrelevant alternatives.
 
 ## Exercises
 
